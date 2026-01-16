@@ -26,12 +26,23 @@ const GreetingComponent = function(props) {
   )
 }
 
+const ButtonComponent = function() {
+  return CReact.createElement(
+    'button',
+    { onclick: () => {console.log('click')}},
+    [
+      CReact.createElement('text', null, 'Click me')
+    ]
+  )
+}
+
 const AppComponent = () => {
   return CReact.createElement(
     'div',
     null,
     [
-      CReact.createElement(GreetingComponent, { name: 'Mircea'}, [])
+      CReact.createElement(GreetingComponent, { name: 'Mircea'}, []),
+      CReact.createElement(ButtonComponent, null, [])
     ]
   );
 }
