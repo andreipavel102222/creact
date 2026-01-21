@@ -1,3 +1,5 @@
+import { appConfig } from "./creact.js";
+
 function attachStyle(domElement, style) {
   for(const [key, value] of Object.entries(style)) {
     domElement.style[key] = value;
@@ -61,4 +63,10 @@ export function render(virtualDOMElement, container) {
    * attach this DOM element to his parent
    */
   container.appendChild(domElement);
+}
+
+export function rerender(newVirtualDOM) {
+  const container = appConfig.container;
+  container.replaceChildren();
+  render(newVirtualDOM, container);
 }
