@@ -41,7 +41,8 @@ export function useState(initialValue){
   stateNodes[currentIndex] = stateNodes[currentIndex] ?? initialValue;
 
   function setState(newState){
-    stateNodes[currentIndex] = newState;
+
+    stateNodes[currentIndex] = typeof newState === 'function' ? newState(stateNodes[currentIndex]) : newState;
     stateIndex = 0;
     triggerRerender();
   }

@@ -64,7 +64,7 @@ const ButtonComponent1 = function() {
 const ButtonComponent2 = function() {
   const [secondNumber, setSecondNumber] = useState(0);
 
-  const increaseSecondNumber = () => { setSecondNumber(secondNumber + 1) }
+  const increaseSecondNumber = () => { setSecondNumber(secondNumber => secondNumber + 1); setSecondNumber(secondNumber => secondNumber + 1);}
   const decreaseSecondNumber = () => { setSecondNumber(secondNumber - 1) }
 
   return CReact.createElement(
