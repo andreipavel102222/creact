@@ -1,3 +1,4 @@
+import Creact from "./src/creact.js";
 import CReact, { useState } from "./src/creact.js";
 
 const NameComponent = (props) => {
@@ -27,10 +28,10 @@ const GreetingComponent = function(props) {
 }
 
 const ButtonComponent1 = function() {
-  const [firstNumber, setFirstNumber] = useState(0);
+  const [firstNumber, setFirstNumber] = useState(5);
 
-  const increaseFirstNumber = () => { setFirstNumber(firstNumber + 1) }
-  const decreaseFirstNumber = () => { setFirstNumber(firstNumber - 1) }
+  const increaseFirstNumber = () => { console.log("increase first number"); setFirstNumber(firstNumber => firstNumber + 1) }
+  const decreaseFirstNumber = () => { setFirstNumber(firstNumber => firstNumber - 1) }
 
   return CReact.createElement(
     'div', 
@@ -64,8 +65,8 @@ const ButtonComponent1 = function() {
 const ButtonComponent2 = function() {
   const [secondNumber, setSecondNumber] = useState(0);
 
-  const increaseSecondNumber = () => { setSecondNumber(secondNumber => secondNumber + 1); setSecondNumber(secondNumber => secondNumber + 1);}
-  const decreaseSecondNumber = () => { setSecondNumber(secondNumber - 1) }
+  const increaseSecondNumber = () => { setSecondNumber(secondNumber => secondNumber + 1) }
+  const decreaseSecondNumber = () => { setSecondNumber(secondNumber => secondNumber - 1) }
 
   return CReact.createElement(
     'div', 
@@ -96,6 +97,49 @@ const ButtonComponent2 = function() {
   )
 }
 
+const AddText = () => {
+  const [isAdded, setIsAdded] = useState(false);
+
+  if(!isAdded) {
+    return CReact.createElement(
+      'div', 
+      null, 
+      [
+        CReact.createElement('br', null, []),
+        CReact.createElement(
+          'button',
+          { onclick: () => {setIsAdded(true)}} ,
+          [
+            CReact.createElement('text', null, 'Add text')
+          ]
+        )           
+      ]
+    )    
+  }
+
+  return CReact.createElement(
+    'div', 
+    null, 
+    [
+      CReact.createElement('br', null, []),
+      CReact.createElement(
+        'button',
+        { onclick: () => {setIsAdded(true)}} ,
+        [
+          CReact.createElement('text', null, 'Add text')
+        ]
+      ),
+      CReact.createElement(
+        'p', 
+        null, 
+        [
+          CReact.createElement("text", null, "The text is added" )
+        ]
+      ),           
+    ]
+  )
+}
+
 const AppComponent = () => {
   return CReact.createElement(
     'div',
@@ -103,7 +147,8 @@ const AppComponent = () => {
     [
       CReact.createElement(GreetingComponent, { name: 'Mircea'}, []),
       CReact.createElement(ButtonComponent1, null, []),
-      CReact.createElement(ButtonComponent2, null, [])
+      CReact.createElement(ButtonComponent2, null, []),
+      CReact.createElement(AddText, null, [])
     ]
   );
 }

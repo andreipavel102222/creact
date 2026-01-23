@@ -1,5 +1,3 @@
-import { rerender } from "./creact-dom.js";
-
 export const appConfig = {
   virtualDOM: null,
   appComponent: null,
@@ -17,7 +15,7 @@ export default class Creact{
       newElement = { type, props, children };
     }
     else if(typeof type === "function"){
-      newElement = { type, props, children: type(props, children) };
+      newElement = { type, props, children: [type(props, children)] };
     }
     else {
       throw new Error("Unexpected component");
@@ -41,9 +39,8 @@ export function useState(initialValue){
   stateNodes[currentIndex] = stateNodes[currentIndex] ?? initialValue;
 
   function setState(newState){
-
     stateNodes[currentIndex] = typeof newState === 'function' ? newState(stateNodes[currentIndex]) : newState;
-    stateIndex = 0;
+    console.log(stateNodes);
     triggerRerender();
   }
 
@@ -53,7 +50,7 @@ export function useState(initialValue){
 }
 
 function triggerRerender(){
+  stateIndex = 0;
   const newVirtualDOM = appConfig.appComponent();
-  rerender(newVirtualDOM, appConfig.container);
-
+  appConfig.updateDOM(newVirtualDOM);
 }
